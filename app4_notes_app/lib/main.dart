@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
+import 'services/note_store.dart';
+
 void main() {
   runApp(const NotesApp());
 }
@@ -16,10 +19,7 @@ class NotesApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF125F65)),
         useMaterial3: true,
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Pocket Notes')),
-        body: const Center(child: Text('Your notes live here.')),
-      ),
+      home: HomeScreen(store: NoteStore()),
     );
   }
 }
