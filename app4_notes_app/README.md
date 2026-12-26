@@ -1,17 +1,41 @@
-# app4_notes_app
+# Pocket Notes - Offline Notes & Task Manager
 
-A new Flutter project.
+App 4 of the TAU CSC 307 Flutter holiday practical assignment.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Add, read, edit and delete a note or task (title, body, timestamp).
+- Pin important notes so they appear first.
+- Mark tasks complete or incomplete.
+- Search title and body as you type, without case sensitivity.
+- Local JSON persistence using `shared_preferences`. No internet or account required.
+- Input validation, responsive Material 3 layout, and a delete confirmation.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+From the `app4_notes_app` directory:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome
+```
+
+Use `flutter devices` and `flutter run -d DEVICE_ID` to test on Android.
+
+## Structure
+
+- `lib/main.dart`: app entry point and Material theme.
+- `lib/models/note.dart`: Note data model, JSON conversions and copyWith.
+- `lib/services/note_store.dart`: asynchronous local JSON storage.
+- `lib/screens/home_screen.dart`: list, search, CRUD, state and status changes.
+- `lib/screens/note_editor.dart`: create/edit form and title validation.
+- `lib/widgets/note_card.dart`: reusable note display and action buttons.
+- `test/`: model, storage and widget tests.
+
+## Screenshots
+
+Capture two real screenshots while running the app: the home screen containing
+some notes, and the note editor. Save in the `screenshots/` folder and link
+them in the repository's root README.
