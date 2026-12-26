@@ -11,5 +11,8 @@ void main() {
     await tester.tap(button);
     await tester.pumpAndSettle();
     expect(find.text('212 °F'), findsOneWidget);
+    await tester.tap(find.text('CGPA Calculator'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your academic progress'), findsOneWidget);
   });
 }

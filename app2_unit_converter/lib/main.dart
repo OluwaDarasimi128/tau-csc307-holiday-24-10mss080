@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/cgpa_screen.dart';
 import 'screens/converter_screen.dart';
 
 void main() => runApp(const StudyToolsApp());
@@ -15,9 +16,20 @@ class StudyToolsApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Unit Converter')),
-        body: const ConverterScreen(),
+      home: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Study Tools'),
+            bottom: const TabBar(
+              tabs: [
+                Tab(text: 'Unit Converter'),
+                Tab(text: 'CGPA Calculator'),
+              ],
+            ),
+          ),
+          body: const TabBarView(children: [ConverterScreen(), CgpaScreen()]),
+        ),
       ),
     );
   }
